@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ResumeAI Pro | Recruiter-Grade Resume Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f8f9ff",
+                        "tertiary": "#7e3000",
+                        "on-secondary-container": "#006172",
+                        "surface": "#f8f9ff",
+                        "on-secondary-fixed": "#001f26",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#cbdbf5",
+                        "on-tertiary-fixed": "#351000",
+                        "inverse-primary": "#c3c0ff",
+                        "on-surface-variant": "#464555",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-error": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#4f46e5",
+                        "secondary-fixed": "#acedff",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-primary-container": "#dad7ff",
+                        "surface-tint": "#4d44e3",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary": "#3525cd",
+                        "tertiary-container": "#a44100",
+                        "secondary": "#00687a",
+                        "surface-variant": "#d3e4fe",
+                        "outline-variant": "#c7c4d8",
+                        "on-background": "#0b1c30",
+                        "outline": "#777587",
+                        "secondary-container": "#57dffe",
+                        "inverse-surface": "#213145",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "primary-fixed": "#e2dfff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "surface-container-low": "#eff4ff",
+                        "surface-bright": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "sm": "0.5rem",
+                        "xs": "0.25rem",
+                        "md": "1rem",
+                        "xl": "2.5rem",
+                        "gutter": "24px",
+                        "lg": "1.5rem",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(79, 70, 229, 0.15), transparent),
+                        radial-gradient(circle at bottom left, rgba(0, 104, 122, 0.1), transparent);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- TopAppBar Shell -->
+<header class="sticky top-0 z-50 flex justify-between items-center w-full px-gutter h-16 max-w-container-max mx-auto bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="flex items-center gap-md">
+<span class="text-headline-md font-headline-md font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">ResumeAI Pro</span>
+</div>
+<nav class="hidden md:flex items-center space-x-lg">
+<a class="text-label-md font-label-md text-primary border-b-2 border-primary py-2 px-2 hover:bg-primary-container/10 transition-colors" href="#">Dashboard</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-primary-container/10 transition-colors py-2 px-2" href="#">Resume Analysis</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-primary-container/10 transition-colors py-2 px-2" href="#">Skill Gap</a>
+<a class="text-label-md font-label-md text-on-surface-variant hover:text-on-surface hover:bg-primary-container/10 transition-colors py-2 px-2" href="#">Job Match</a>
+</nav>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-1.5 text-label-md focus:ring-2 focus:ring-primary/20 w-48 transition-all" placeholder="Search insights..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors" data-icon="help">help</button>
+<img alt="User profile avatar" class="w-8 h-8 rounded-full border border-outline-variant/30" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbW0xZsYwNYlprGwmNi4tQ22ELeOp6F7KG87fDIvshZpvISpHjrMga-7EHjMe7XF-pUpPwmX4AMoAXGR00le8qN5YOpfQccDsiVovnVq3Bup8Z9b748ZWO8nnnjVmtjijKgKNsaWrZetKFMBl771ILQl_ybL31Xr3biNWLnFL0huCK-UK2xV7h91hTOtW-ihXnDfXe2Bh-Forxa6n_0Dis0PaABPeSeYTfgRR4kpDEghbe1bjVpS2d7wr33tv6VTr9dHCV-vyjZkI"/>
+</div>
+</header>
+<main class="hero-gradient">
+<!-- Hero Section -->
+<section class="max-w-container-max mx-auto px-gutter pt-xl pb-24 lg:pt-32 lg:pb-40 grid lg:grid-cols-2 gap-xl items-center">
+<div class="space-y-lg">
+<div class="inline-flex items-center gap-xs px-3 py-1 bg-secondary-container/30 text-on-secondary-container rounded-full text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome" data-weight="fill">auto_awesome</span>
+                    Recruiter-Grade AI Engine v4.2
+                </div>
+<h1 class="text-display-lg font-display-lg text-on-surface leading-tight">
+                    Analyze Your Resume <br/> <span class="text-primary">with AI</span>
+</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl">
+                    Get instant feedback from our recruiter-trained AI. We analyze ATS compatibility, skill density, and industry-specific keywords to help you land your dream job.
+                </p>
+<div class="flex flex-wrap gap-md pt-md">
+<button class="px-xl py-lg bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline-md rounded-xl shadow-[0_10px_20px_-5px_rgba(79,70,233,0.4)] hover:scale-[1.02] transition-all flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+                        Upload Resume
+                    </button>
+<button class="px-xl py-lg border-2 border-outline-variant text-on-surface font-headline-md rounded-xl hover:bg-surface-container/50 transition-all">
+                        View Demo
+                    </button>
+</div>
+</div>
+<!-- Glassmorphic Dashboard Mockup -->
+<div class="relative">
+<div class="absolute -inset-4 bg-primary/10 blur-3xl rounded-full"></div>
+<div class="glass-card rounded-2xl shadow-2xl p-lg relative border border-white/40 overflow-hidden">
+<div class="flex items-center justify-between mb-xl">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-xl bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<h3 class="font-headline-md text-on-surface">resume_final_v2.pdf</h3>
+<p class="text-label-sm text-outline">Uploaded 2 mins ago</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-label-sm font-bold">READY</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-md mb-xl">
+<div class="p-md bg-surface-container-low rounded-xl border border-outline-variant/10">
+<p class="text-label-sm text-outline mb-xs">ATS SCORE</p>
+<div class="flex items-end gap-xs">
+<span class="text-headline-lg font-headline-lg text-primary">84</span>
+<span class="text-body-md text-outline-variant pb-1">/100</span>
+</div>
+<div class="w-full bg-outline-variant/20 h-1.5 rounded-full mt-sm">
+<div class="bg-primary h-full w-[84%] rounded-full shadow-[0_0_8px_rgba(79,70,233,0.5)]"></div>
+</div>
+</div>
+<div class="p-md bg-surface-container-low rounded-xl border border-outline-variant/10">
+<p class="text-label-sm text-outline mb-xs">JOB MATCH</p>
+<div class="flex items-end gap-xs">
+<span class="text-headline-lg font-headline-lg text-secondary">92%</span>
+</div>
+<p class="text-label-sm text-on-secondary-container mt-sm font-semibold">Senior Product Designer</p>
+</div>
+</div>
+<div class="space-y-md">
+<h4 class="text-label-md font-bold text-on-surface flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+                            AI SUGGESTIONS
+                        </h4>
+<div class="p-md bg-white/40 rounded-xl space-y-sm">
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-secondary shrink-0" data-icon="check_circle">check_circle</span>
+<p class="text-body-md">Add "System Architecture" to your Skills section to match the job description better.</p>
+</div>
+<div class="flex gap-md border-t border-outline-variant/20 pt-sm">
+<span class="material-symbols-outlined text-secondary shrink-0" data-icon="check_circle">check_circle</span>
+<p class="text-body-md">Quantify your impact in the "Uber" experience block with 15% more metrics.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Element -->
+<div class="absolute -bottom-6 -right-6 glass-card p-md rounded-xl shadow-xl border border-white/50 flex items-center gap-md animate-bounce duration-[3000ms]">
+<div class="w-10 h-10 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-600">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<p class="text-label-sm font-bold text-on-surface">Market Value</p>
+<p class="text-headline-md font-headline-md text-primary">$145k - $160k</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Grid (Bento Style) -->
+<section class="max-w-container-max mx-auto px-gutter py-24">
+<div class="text-center mb-xl">
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-md">Why ResumeAI Pro?</h2>
+<p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">We use large language models trained on over 10,000 successful hires to give you the ultimate edge.</p>
+</div>
+<div class="grid md:grid-cols-12 grid-rows-2 gap-lg h-auto">
+<div class="md:col-span-8 bg-surface-container-low rounded-3xl p-xl border border-outline-variant/30 flex flex-col md:flex-row gap-xl hover:shadow-lg transition-all group">
+<div class="space-y-md md:w-1/2">
+<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="troubleshoot">troubleshoot</span>
+</div>
+<h3 class="text-headline-md font-headline-md">ATS Score Checker</h3>
+<p class="text-body-md text-on-surface-variant">Identify exactly why your resume might be filtered out by Applicant Tracking Systems. We simulate 15+ different ATS algorithms used by Fortune 500 companies.</p>
+</div>
+<div class="md:w-1/2 relative bg-background/50 rounded-2xl p-md overflow-hidden border border-white">
+<img class="w-full h-full object-cover rounded-xl opacity-90" data-alt="A clean, data-focused dashboard screen showing complex bar charts and heatmaps representing ATS keyword density across a professional resume. The aesthetic is high-tech and minimalist with primary indigo and cyan highlights, set in a bright, modern office-style digital interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGNThNei1fUzH9h0uG9TxyLCLakcDcqS44rNwyquubUfOEOyPtxvEgFjFgYWoWdL8j70avdzsUUokonjtDLfe3u5yEZIej5sRfG7IZAO2SXRSbLqcxVtO_t6hpl3cuC-bkSE5Bne4cNUEIsa6nqJoEC6tLaRXp4WbE9xIh9botgZzUgt2LFxkBWIlpL4A50KXaluko9eW47KqR2cAP7UhxZGyT7aHxzdJsjLDoyG4vXmqcIthwnNRbkRgFG-SX4pFYK2b6lTb8Fo8"/>
+</div>
+</div>
+<div class="md:col-span-4 bg-surface-container-highest rounded-3xl p-xl border border-outline-variant/30 hover:shadow-lg transition-all group">
+<div class="space-y-md">
+<div class="w-14 h-14 rounded-2xl bg-secondary/10 flex items-center justify-center text-secondary group-hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="psychology">psychology</span>
+</div>
+<h3 class="text-headline-md font-headline-md">Skill Gap Analysis</h3>
+<p class="text-body-md text-on-surface-variant">We cross-reference your experience against 50,000+ job descriptions to find the specific certifications and tools you need to add.</p>
+</div>
+</div>
+<div class="md:col-span-4 bg-primary-container rounded-3xl p-xl border border-white/10 hover:shadow-lg transition-all text-on-primary group">
+<div class="space-y-md">
+<div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="compare_arrows">compare_arrows</span>
+</div>
+<h3 class="text-headline-md font-headline-md">Job Match Engine</h3>
+<p class="text-on-primary/80">Upload a specific job description and we'll tell you exactly how well you fit, giving you a custom 'Match Probability' score.</p>
+</div>
+</div>
+<div class="md:col-span-8 bg-surface-container rounded-3xl p-xl border border-outline-variant/30 flex flex-col md:flex-row-reverse gap-xl hover:shadow-lg transition-all group">
+<div class="space-y-md md:w-1/2">
+<div class="w-14 h-14 rounded-2xl bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:translate-x-2 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-icon="lightbulb">lightbulb</span>
+</div>
+<h3 class="text-headline-md font-headline-md">AI Suggestions</h3>
+<p class="text-body-md text-on-surface-variant">Not just "what" to change, but "how". Get AI-generated bullet points that emphasize impact over tasks, following the Google XYZ formula.</p>
+</div>
+<div class="md:w-1/2 relative bg-background/50 rounded-2xl p-md overflow-hidden border border-white">
+<img class="w-full h-full object-cover rounded-xl opacity-90" data-alt="A professional workspace with a sleek, glowing laptop screen displaying a resume editing interface with real-time AI suggestions highlighted in soft cyan and indigo bubbles. The background is a beautifully blurred high-end apartment office at sunset, conveying success, intelligence, and modern career advancement." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3kCgmM2VVzqoIKmx18DAa3XxzHm9_qMyDmKjdmfQqxWFhDJFfVjAaIrEuUe8JUrI8tCa4X8oNcktNU-opuEq6iKQiwdayS1f38tinFHeI6N-j8a_aWJ7XLX9LirBvdnzuxrkCjVZaSri6N5nzW7ZxWylWGPgGedhx1OVPMYgdWFFvfS9RVky2kvtlPw5ANym48tfjNkE7a7KTrs18X57i4dfAqE8uhm4AhMStHyxYKle236TiL1uzMnw8Kv-5YSZc0dSABo1d3bY"/>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Timeline -->
+<section class="bg-surface-container-low py-24">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-xl">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">3 Steps to Hired</h2>
+</div>
+<div class="grid md:grid-cols-3 gap-xl relative">
+<!-- Connector Line -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-outline-variant/50 to-transparent -translate-y-12"></div>
+<div class="relative flex flex-col items-center text-center space-y-md">
+<div class="w-16 h-16 rounded-full bg-white shadow-lg flex items-center justify-center text-primary font-bold text-headline-md border border-outline-variant/20 z-10">1</div>
+<h3 class="text-headline-md font-headline-md">Upload Resume</h3>
+<p class="text-on-surface-variant">Drop your current PDF or Word doc into our secure engine.</p>
+</div>
+<div class="relative flex flex-col items-center text-center space-y-md">
+<div class="w-16 h-16 rounded-full bg-white shadow-lg flex items-center justify-center text-primary font-bold text-headline-md border border-outline-variant/20 z-10">2</div>
+<h3 class="text-headline-md font-headline-md">AI Analysis</h3>
+<p class="text-on-surface-variant">Our LLMs perform a deep-scan of your skills and experiences.</p>
+</div>
+<div class="relative flex flex-col items-center text-center space-y-md">
+<div class="w-16 h-16 rounded-full bg-white shadow-lg flex items-center justify-center text-primary font-bold text-headline-md border border-outline-variant/20 z-10">3</div>
+<h3 class="text-headline-md font-headline-md">Get Your Edge</h3>
+<p class="text-on-surface-variant">Apply with a verified score and optimized industry keywords.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="max-w-container-max mx-auto px-gutter py-24">
+<div class="text-center mb-xl">
+<h2 class="text-headline-lg font-headline-lg text-on-surface mb-md">Professional Plans</h2>
+<p class="text-body-lg text-on-surface-variant">Choose the level of analysis your career deserves.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-lg max-w-5xl mx-auto">
+<!-- Free Plan -->
+<div class="bg-white rounded-3xl p-xl border border-outline-variant/30 flex flex-col hover:shadow-xl transition-all">
+<div class="mb-lg">
+<h4 class="text-label-md font-bold text-on-surface-variant mb-xs">BASIC</h4>
+<div class="flex items-end gap-xs">
+<span class="text-display-lg font-display-lg">$0</span>
+<span class="text-label-md text-outline pb-2">/ month</span>
+</div>
+</div>
+<ul class="space-y-md mb-xl flex-grow">
+<li class="flex items-center gap-sm text-body-md">
+<span class="material-symbols-outlined text-green-500 text-[20px]" data-icon="check">check</span>
+                            1 Resume Scan / Month
+                        </li>
+<li class="flex items-center gap-sm text-body-md">
+<span class="material-symbols-outlined text-green-500 text-[20px]" data-icon="check">check</span>
+                            Basic ATS Feedback
+                        </li>
+<li class="flex items-center gap-sm text-body-md text-outline">
+<span class="material-symbols-outlined text-[20px]" data-icon="close">close</span>
+                            Detailed Skill Gap
+                        </li>
+</ul>
+<button class="w-full py-md border border-outline rounded-xl font-headline-md hover:bg-surface-container-low transition-all">Get Started</button>
+</div>
+<!-- Pro Plan (Featured) -->
+<div class="bg-primary-container rounded-3xl p-xl border border-primary text-on-primary flex flex-col scale-105 shadow-2xl relative">
+<div class="absolute top-0 right-1/2 translate-x-1/2 -translate-y-1/2 px-4 py-1 bg-secondary text-on-secondary rounded-full text-label-sm font-bold shadow-lg">MOST POPULAR</div>
+<div class="mb-lg">
+<h4 class="text-label-md font-bold text-on-primary-container mb-xs">PROFESSIONAL</h4>
+<div class="flex items-end gap-xs">
+<span class="text-display-lg font-display-lg">$19</span>
+<span class="text-label-md text-on-primary-container pb-2">/ month</span>
+</div>
+</div>
+<ul class="space-y-md mb-xl flex-grow">
+<li class="flex items-center gap-sm text-body-md">
+<span class="material-symbols-outlined text-on-primary text-[20px]" data-icon="check">check</span>
+                            Unlimited Scans
+                        </li>
+<li class="flex items-center gap-sm text-body-md">
+<span class="material-symbols-outlined text-on-primary text-[20px]" data-icon="check">check</span>
+                            Full AI Rewrite Suggestions
+                        </li>
+<li class="flex items-center gap-sm text-body-md">
+<span class="material-symbols-outlined text-on-primary text-[20px]" data-icon="check">check</span>
+                            Job Description Matching
+                        </li>
+<li class="flex items-center gap-sm text-body-md">
+<span class="material-symbols-outlined text-on-primary text-[20px]" data-icon="check">check</span>
+                            Priority Recruiter AI
+                        </li>
+</ul>
+<button class="w-full py-md bg-white text-primary rounded-xl font-headline-md shadow-lg hover:bg-surface-bright transition-all">Go Pro</button>
+</div>
+<!-- Recruiter Plan -->
+<div class="bg-white rounded-3xl p-xl border border-outline-variant/30 flex flex-col hover:shadow-xl transition-all">
+<div class="mb-lg">
+<h4 class="text-label-md font-bold text-on-surface-variant mb-xs">ENTERPRISE</h4>
+<div class="flex items-end gap-xs">
+<span class="text-display-lg font-display-lg">$49</span>
+<span class="text-label-md text-outline pb-2">/ month</span>
+</div>
+</div>
+<ul class="space-y-md mb-xl flex-grow">
+<li class="flex items-center gap-sm text-body-md">
+<span class="material-symbols-outlined text-green-500 text-[20px]" data-icon="check">check</span>
+                            Everything in Pro
+                        </li>
+<li class="flex items-center gap-sm text-body-md">
+<span class="material-symbols-outlined text-green-500 text-[20px]" data-icon="check">check</span>
+                            Bulk PDF Upload
+                        </li>
+<li class="flex items-center gap-sm text-body-md">
+<span class="material-symbols-outlined text-green-500 text-[20px]" data-icon="check">check</span>
+                            Team Collaboration
+                        </li>
+<li class="flex items-center gap-sm text-body-md">
+<span class="material-symbols-outlined text-green-500 text-[20px]" data-icon="check">check</span>
+                            API Access
+                        </li>
+</ul>
+<button class="w-full py-md border border-outline rounded-xl font-headline-md hover:bg-surface-container-low transition-all">Contact Sales</button>
+</div>
+</div>
+</section>
+<!-- Social Proof Section -->
+<section class="py-24 overflow-hidden">
+<div class="max-w-container-max mx-auto px-gutter">
+<h2 class="text-headline-md font-headline-md text-center mb-xl text-on-surface-variant">Trusted by professionals at top companies</h2>
+<div class="flex flex-wrap justify-center items-center gap-xl opacity-40 grayscale mb-24">
+<img alt="Google Logo" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4kG6KycK2QvD_KwrK6Ce-GAJuLQF2nEGhilVd5vfK6-2bmCGJWwMPjYPbxTkeqmpMLiwiM7Z6CfODWiX6OmwnKJvkb_NzEOjx79-6puLNyfvHJ2oDoqiAsVyIwGfLPJmkiq7eSxJ_CkX3cCU1iyWVvVDzardjl7kC5f1dxVwoXYxhjjfmng0ywIXuxRvqOT2xU95mrJ6snwH4F03nyh6Xwp4gufTRYHHgRU2CK8agR59caLffvDx6GbskB4KQUtrft7tSzL7rS-A"/>
+<img alt="Amazon Logo" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA0p6I8uqm_mdcXNEJVTWVCsEK1-MARQ3oExG7E5f3z1EFjffbJu7FrlMqTSR6KAuEBoGsF2WdxR8baj-M9JdHDXO2-uqH8ZQjt0btye1t0IdBxNm2tUPA04TZWmjMSexaTzZvf6rEmOYARmuQDTZ0YNV3muZTj9HQoIgLCkR86Mn42AN1s7o8eiiBqzXfdWykj5_d6ZzM2MBOG2IBAMjmaf0Hr0w-0MjfTqKNQLBDheA4SAoBR9dM04y1XTctgTxthI9WV_kjCsg"/>
+<img alt="Meta Logo" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwJhX76SaYDfB4kaySe_-Wa6nJmTSRCDQbzpGaa_G9PiOBzDl4s-IWvsS-ErrWI1cwre8oGRN8YZccvpKJkWfOdoKT4hb5LF1UOeZSW11MWosI1tVMTSVqyKOryZ_nTmVi_H10ylcwrQETEJUvsZ5H29ezvlkpfl6LwVZ-z8_fg0VfjX8Pl5cymleKVGVYco6fIRExEXYE-5cfdHA_RSeCU5uhNHc8BLx8b4ol82lLVG5QMRFYAvIj0qMovbaDANNCaH1hBRjtqwI"/>
+<img alt="Airbnb Logo" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDA1pR-y-yLeB0unIvFLUKgGteo1lL49t7Ksw3gfUBCE9j8ozMBx83NyTho4NRAc70nIaRSxBmL70N37Qw4eNUVp5Eq0XM33K5g9U0AyjkROdgTwFR5kTakIG4PHdwAq9m5EzP7K2FLzD1o5816jKlSHqG_emj4xORrBMe6gM8ILZ9EqIRFT-HMYbyEnmgSXFqdWwgg1-o2C5AiDP9r1p94W_J076-BGttxVQoFXoY9nL10ZdLJj6ZHTRpBZyy7B0wEBrKCxZul69A"/>
+<img alt="Netflix Logo" class="h-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyD5Hygay9oKh8fQDy-Uv06F12C_ewyJHTUkoskgGsItqntO7k0H-W676xfSYKABUo5BTsAYBN947FmKp9E0JN2k07_rY-t5obEj-BYvm0faxSEPlQRgAcRXlZ14rP0z4_PCBkzsvzb65poUehi_DaVjQw9_f0GObMfzvMReq622Bae0koM3K1v0hJsCdfhy8jppr97F4GukyA5bvQ6UehyQW8up-8FwzljfNKP4M6dR0hsIPIRTG-jcUa5n4s8M50gu7-ds1ghOw"/>
+</div>
+<div class="grid md:grid-cols-3 gap-lg">
+<div class="glass-card p-xl rounded-2xl border border-white/40 shadow-sm italic text-body-md">
+                        "The ATS score checker changed everything. I went from zero callbacks to three interviews in one week. The AI suggestions for bullet points are literally recruiter-grade."
+                        <div class="mt-xl flex items-center gap-md not-italic">
+<img alt="User avatar" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOksTmU2Uir2iZ_WPtHaiKwk80NJ7evzXZS66x6065WgAe32okpTJ4x7Vyos1mHFEw5sLGTp2IsThE_yIZNK-m-6PVipLXcypjPNTJeDtctnKA9zVyhAn_RySE9Axnwh3nJw0O9XNNngqpUAUUxAJ1KvhlUIvbJ_A_t7736rkMrfJfFiYsAq4RODlhTxXMN_HUhWylCGk34YyNICXho4nb1h1CfLRLX9RWBs3gHa4WCAUA5rLCYj5oBivQNI0_qmt4bWe5r28Vtos"/>
+<div>
+<p class="font-bold text-on-surface">James D.</p>
+<p class="text-label-sm text-outline">Software Engineer @ Meta</p>
+</div>
+</div>
+</div>
+<div class="glass-card p-xl rounded-2xl border border-white/40 shadow-sm italic text-body-md">
+                        "I never realized my resume was missing so many industry keywords. The Skill Gap analysis showed me exactly what I was missing. Incredibly powerful tool."
+                        <div class="mt-xl flex items-center gap-md not-italic">
+<img alt="User avatar" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7HiqKfifaPT5mF07Z-9G6nrq8L3n6DRGs0lWbqk_VsgNdDjL2VzOrx8Fb-xqpe4Kr3RLlKChXTGrGkAio8kYkBncdK4lBryTnEurzQMUFmp1UMBYUCq6Uo_v76fwmDPhNiOlAFiIDnI558i2Q1CGRlQCFvL9Z8Ceo1IB2vfBTpJ9waBL4ZCyeF5o2-xBnTXynlxTfW8tHMHOJWPnKAe34kLJVzYPLtu4nmEJXZZ5h9E_SVwWPIfXDuL7-Tyg8EVuOta2Sn7lElJ0"/>
+<div>
+<p class="font-bold text-on-surface">Sarah L.</p>
+<p class="text-label-sm text-outline">Product Manager @ Stripe</p>
+</div>
+</div>
+</div>
+<div class="glass-card p-xl rounded-2xl border border-white/40 shadow-sm italic text-body-md">
+                        "As a hiring manager, I can tell when a candidate has used ResumeAI. Their experience is quantified, clean, and hits every beat I'm looking for. Highly recommend."
+                        <div class="mt-xl flex items-center gap-md not-italic">
+<img alt="User avatar" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL09CpSPexYxu8urPnipq-LiRxSCZr9uFqK95VDHcNdWyVeT1oyGgIMj27gK7nPmqc_YMc_cu43qNEGow8WrC-doPJ-2FpnaApe5rpniCQQbyA0dX1twCIL3aVyLUSEiCuRBz-CfsTGudmYHrT38a5RlONmKfXaJtXJaAG6dMLN3vpdg2lULXgv4aAmbkC2QIKt1PWKk4Il2M_Fn75dYosbdVBnf2p3SBJ_3sZ5Jb0VPIjJ2YwTc2H2HuRksEImZ_FcihexWIwM8g"/>
+<div>
+<p class="font-bold text-on-surface">Marcus R.</p>
+<p class="text-label-sm text-outline">Recruiting Lead @ Vercel</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-xl px-gutter max-w-container-max mx-auto border-t border-outline-variant/20 bg-background">
+<div class="grid md:grid-cols-4 gap-xl mb-xl">
+<div class="col-span-2">
+<span class="text-label-md font-bold text-primary mb-md block">ResumeAI Pro</span>
+<p class="text-body-md text-on-surface-variant max-w-xs">Elevate your career with the world's most advanced AI resume analysis engine. Recruiter-grade precision for every applicant.</p>
+</div>
+<div>
+<h5 class="text-label-md font-bold text-on-surface mb-md">Product</h5>
+<ul class="space-y-sm">
+<li><a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">ATS Checker</a></li>
+<li><a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">Skill Analysis</a></li>
+<li><a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">Job Matching</a></li>
+<li><a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">Pricing</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-label-md font-bold text-on-surface mb-md">Resources</h5>
+<ul class="space-y-sm">
+<li><a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">API Docs</a></li>
+<li><a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">Contact Support</a></li>
+</ul>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center pt-xl border-t border-outline-variant/10 gap-md">
+<p class="text-label-sm text-on-surface-variant/70">© 2024 ResumeAI Pro. Recruiter-grade precision for your career.</p>
+<div class="flex gap-lg">
+<a class="material-symbols-outlined text-on-surface-variant/70 hover:text-primary transition-colors" data-icon="public" href="#">public</a>
+<a class="material-symbols-outlined text-on-surface-variant/70 hover:text-primary transition-colors" data-icon="alternate_email" href="#">alternate_email</a>
+<a class="material-symbols-outlined text-on-surface-variant/70 hover:text-primary transition-colors" data-icon="share" href="#">share</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple intersection observer for reveal animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+            observer.observe(el);
+        });
+    </script>
+</body></html>

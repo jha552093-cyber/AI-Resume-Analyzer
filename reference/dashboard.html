@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ResumeAI Pro | Recruiter-Grade Analysis</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f8f9ff",
+                        "tertiary": "#7e3000",
+                        "on-secondary-container": "#006172",
+                        "surface": "#f8f9ff",
+                        "on-secondary-fixed": "#001f26",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#cbdbf5",
+                        "on-tertiary-fixed": "#351000",
+                        "inverse-primary": "#c3c0ff",
+                        "on-surface-variant": "#464555",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbcc",
+                        "on-tertiary-container": "#ffd2be",
+                        "on-error": "#ffffff",
+                        "surface-container": "#e5eeff",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#0b1c30",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#d3e4fe",
+                        "primary-container": "#4f46e5",
+                        "secondary-fixed": "#acedff",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-primary-fixed": "#0f0069",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-primary-container": "#dad7ff",
+                        "surface-tint": "#4d44e3",
+                        "inverse-on-surface": "#eaf1ff",
+                        "primary": "#3525cd",
+                        "tertiary-container": "#a44100",
+                        "secondary": "#00687a",
+                        "surface-variant": "#d3e4fe",
+                        "outline-variant": "#c7c4d8",
+                        "on-background": "#0b1c30",
+                        "outline": "#777587",
+                        "secondary-container": "#57dffe",
+                        "inverse-surface": "#213145",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#dce9ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "primary-fixed": "#e2dfff",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "surface-container-low": "#eff4ff",
+                        "surface-bright": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "sm": "0.5rem",
+                        "xs": "0.25rem",
+                        "md": "1rem",
+                        "xl": "2.5rem",
+                        "gutter": "24px",
+                        "lg": "1.5rem",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .text-gradient-primary {
+            background: linear-gradient(90deg, #3525cd, #00687a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .score-ring {
+            transition: stroke-dashoffset 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden lg:flex flex-col p-md space-y-md h-screen w-64 fixed left-0 top-0 bg-surface/60 backdrop-blur-2xl border-r border-white/10 shadow-xl z-50">
+<div class="px-md py-lg flex flex-col items-center">
+<div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mb-md shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-white text-headline-md" data-weight="fill">psychology</span>
+</div>
+<h1 class="text-headline-md font-black text-primary">ResumeAI</h1>
+<p class="text-label-sm text-on-surface-variant/70 uppercase tracking-widest">Recruiter Grade</p>
+</div>
+<nav class="flex-grow space-y-xs px-sm">
+<a class="flex items-center space-x-md px-md py-sm bg-primary-container/20 text-primary font-semibold rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center space-x-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/30 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-label-md">Resume Analysis</span>
+</a>
+<a class="flex items-center space-x-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/30 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="text-label-md">Skill Gap</span>
+</a>
+<a class="flex items-center space-x-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/30 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">compare_arrows</span>
+<span class="text-label-md">Job Match</span>
+</a>
+<a class="flex items-center space-x-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/30 rounded-lg transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md">Settings</span>
+</a>
+</nav>
+<div class="px-sm space-y-xs">
+<button class="w-full py-md px-md bg-gradient-to-r from-primary to-primary-container text-white font-bold rounded-xl shadow-lg shadow-primary/30 flex items-center justify-center space-x-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-md">upload_file</span>
+<span class="text-label-md">Upload New Resume</span>
+</button>
+<div class="pt-md border-t border-outline-variant/20">
+<a class="flex items-center space-x-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/30 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">support</span>
+<span class="text-label-md">Help Center</span>
+</a>
+<a class="flex items-center space-x-md px-md py-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-variant/30 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md">Log Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="lg:ml-64 flex-1">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-gutter h-16 max-w-container-max mx-auto bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="flex items-center space-x-md">
+<span class="lg:hidden material-symbols-outlined text-on-surface" id="mobile-menu-toggle">menu</span>
+<h2 class="text-headline-md font-bold text-gradient-primary">ResumeAI Pro</h2>
+</div>
+<div class="flex items-center space-x-lg">
+<div class="relative hidden md:block">
+<input class="pl-xl pr-md py-xs bg-surface-container-low border-none rounded-full text-label-md w-64 focus:ring-2 focus:ring-primary/20" placeholder="Search insights..." type="text"/>
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
+</div>
+<div class="flex items-center space-x-md text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary transition-colors">help</span>
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="User avatar" data-alt="A professional close-up portrait of a mid-30s male executive with a warm smile. The lighting is soft and corporate, with a clean, out-of-focus modern office background in shades of light blue and white. The overall style is premium, clean, and high-trust, matching a professional SaaS dashboard aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANGeoAJoDJf7nx5ki2SxbH_NfJRvYUAHcBoFoiJisyd0ivHwlOwJNxWZf0YM1dL3-qNFGmDoq3_z3TMGkU4bWcI4W0VYxMQNp-Vr5CogUxL1_Bim5DJkFAk5JhOTIZIw8T7tERvXqmFFQWitN-C1FoN3-rPHciFbw3uzSg9VVRAINmJsoCWY2dwqn8TlHDQIdpAMb3DIdUe5SWzhMuc3XC3-RKPve-n5t0VlYyT3gqSRs6RIR0Nb5jA7MXVaIW-TrlTt-KY2oSWf8"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="p-gutter max-w-container-max mx-auto">
+<div class="mb-xl">
+<h3 class="text-headline-lg font-headline-lg text-on-surface">Welcome back, Alex</h3>
+<p class="text-body-md text-on-surface-variant">Your resume was analyzed 2 hours ago. Here's how it performs against "Senior Product Designer" roles.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- ATS Score Ring Widget -->
+<div class="md:col-span-4 glass-card p-lg rounded-xl shadow-sm flex flex-col items-center justify-center text-center">
+<div class="mb-md">
+<span class="text-label-md font-bold uppercase tracking-widest text-outline">ATS Score</span>
+</div>
+<div class="relative h-48 w-48 flex items-center justify-center">
+<svg class="h-full w-full -rotate-90">
+<circle class="text-surface-container-highest" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary score-ring" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.6" stroke-dashoffset="80.4" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-display-lg text-primary">84%</span>
+<span class="text-label-sm text-success-green text-on-secondary-container bg-secondary-container px-sm py-xs rounded-full">Strong</span>
+</div>
+</div>
+<div class="mt-lg w-full space-y-md">
+<div class="flex justify-between items-center text-label-md">
+<span class="text-on-surface-variant">Formatting</span>
+<span class="font-bold text-primary">92/100</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full">
+<div class="bg-primary h-full rounded-full w-[92%]"></div>
+</div>
+<div class="flex justify-between items-center text-label-md">
+<span class="text-on-surface-variant">Keywords</span>
+<span class="font-bold text-primary">78/100</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full">
+<div class="bg-primary h-full rounded-full w-[78%]"></div>
+</div>
+<div class="flex justify-between items-center text-label-md">
+<span class="text-on-surface-variant">Readability</span>
+<span class="font-bold text-primary">85/100</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full">
+<div class="bg-primary h-full rounded-full w-[85%]"></div>
+</div>
+</div>
+</div>
+<!-- Skill Analysis Chart -->
+<div class="md:col-span-8 glass-card p-lg rounded-xl shadow-sm">
+<div class="flex justify-between items-center mb-lg">
+<h4 class="text-headline-md font-headline-md text-on-surface">Skill Analysis</h4>
+<div class="flex items-center space-x-md">
+<div class="flex items-center space-x-xs">
+<div class="w-3 h-3 bg-primary rounded-full"></div>
+<span class="text-label-sm text-on-surface-variant">Detected</span>
+</div>
+<div class="flex items-center space-x-xs">
+<div class="w-3 h-3 bg-secondary rounded-full"></div>
+<span class="text-label-sm text-on-surface-variant">Recommended</span>
+</div>
+</div>
+</div>
+<div class="space-y-lg">
+<!-- Bar chart placeholder -->
+<div class="grid grid-cols-1 gap-md">
+<div class="space-y-xs">
+<div class="flex justify-between text-label-sm font-bold">
+<span>Product Design</span>
+<span>Match 100%</span>
+</div>
+<div class="flex h-8 w-full rounded-lg overflow-hidden">
+<div class="bg-primary w-[100%] h-full"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between text-label-sm font-bold">
+<span>React.js</span>
+<span>Match 40%</span>
+</div>
+<div class="flex h-8 w-full rounded-lg overflow-hidden bg-surface-container-highest">
+<div class="bg-primary w-[40%] h-full"></div>
+<div class="bg-secondary/40 w-[60%] h-full border-l-2 border-dashed border-white/50"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between text-label-sm font-bold">
+<span>User Research</span>
+<span>Match 85%</span>
+</div>
+<div class="flex h-8 w-full rounded-lg overflow-hidden bg-surface-container-highest">
+<div class="bg-primary w-[85%] h-full"></div>
+<div class="bg-secondary/40 w-[15%] h-full border-l-2 border-dashed border-white/50"></div>
+</div>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between text-label-sm font-bold">
+<span>SQL Analytics</span>
+<span>Missing</span>
+</div>
+<div class="flex h-8 w-full rounded-lg overflow-hidden bg-surface-container-highest">
+<div class="bg-secondary/60 w-[70%] h-full border-dashed border-white/50"></div>
+</div>
+</div>
+</div>
+<div class="bg-primary-container/10 p-md rounded-lg flex items-start space-x-md">
+<span class="material-symbols-outlined text-primary" data-weight="fill">tips_and_updates</span>
+<p class="text-label-md text-on-primary-fixed-variant">Expert Tip: Adding "SQL Analytics" and "Stakeholder Management" could increase your match rate by 15% for the targeted role.</p>
+</div>
+</div>
+</div>
+<!-- Resume Heatmap -->
+<div class="md:col-span-7 glass-card p-lg rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="flex justify-between items-center mb-lg">
+<h4 class="text-headline-md font-headline-md text-on-surface">Resume Heatmap</h4>
+<div class="flex space-x-xs">
+<span class="text-label-sm px-sm py-xs bg-success-green/20 text-on-secondary-container rounded">Strong</span>
+<span class="text-label-sm px-sm py-xs bg-error-container text-on-error-container rounded">Weak</span>
+</div>
+</div>
+<div class="bg-white p-xl rounded-lg border border-outline-variant/30 flex-grow relative">
+<!-- Resume Preview Simulation -->
+<div class="space-y-md blur-[1px]">
+<div class="h-4 w-32 bg-surface-container-highest rounded-full mb-lg"></div>
+<div class="space-y-xs">
+<div class="h-3 w-full bg-surface-container-highest rounded-full"></div>
+<div class="h-3 w-5/6 bg-surface-container-highest rounded-full"></div>
+</div>
+<div class="pt-lg border-t border-outline-variant/10">
+<div class="h-4 w-40 bg-surface-container-highest rounded-full mb-md"></div>
+<div class="space-y-xs">
+<div class="h-3 w-full bg-surface-container-highest rounded-full"></div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full"></div>
+<div class="h-3 w-4/6 bg-surface-container-highest rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Heatmap Overlays -->
+<div class="absolute inset-x-xl top-xl mt-32 h-20 bg-green-400/20 border-l-4 border-green-500 rounded-r-md flex items-center px-md group cursor-help transition-all hover:bg-green-400/30">
+<span class="text-label-sm font-bold text-green-700 hidden group-hover:inline">Quantifiable Achievement Found</span>
+</div>
+<div class="absolute inset-x-xl top-xl mt-60 h-16 bg-red-400/20 border-l-4 border-red-500 rounded-r-md flex items-center px-md group cursor-help transition-all hover:bg-red-400/30">
+<span class="text-label-sm font-bold text-red-700 hidden group-hover:inline">Vague Action Verb: "Worked on"</span>
+</div>
+</div>
+</div>
+<!-- AI Suggestions -->
+<div class="md:col-span-5 space-y-gutter">
+<div class="glass-card p-lg rounded-xl shadow-sm border-l-4 border-primary">
+<div class="flex items-center space-x-sm mb-md text-primary">
+<span class="material-symbols-outlined">bolt</span>
+<h5 class="text-label-md font-bold uppercase">Action Verb Improvements</h5>
+</div>
+<div class="space-y-md">
+<div class="p-sm bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center space-x-md">
+<span class="text-label-sm line-through text-outline">Led</span>
+<span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+<span class="text-label-sm font-bold text-on-surface">Orchestrated</span>
+</div>
+</div>
+<div class="p-sm bg-surface-container-low rounded-lg hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center space-x-md">
+<span class="text-label-sm line-through text-outline">Managed</span>
+<span class="material-symbols-outlined text-primary text-sm">arrow_forward</span>
+<span class="text-label-sm font-bold text-on-surface">Spearheaded</span>
+</div>
+</div>
+</div>
+</div>
+<div class="glass-card p-lg rounded-xl shadow-sm border-l-4 border-secondary">
+<div class="flex items-center space-x-sm mb-md text-secondary">
+<span class="material-symbols-outlined">edit_note</span>
+<h5 class="text-label-md font-bold uppercase">Bullet Point Enhancements</h5>
+</div>
+<div class="space-y-md">
+<div class="p-md bg-surface-container-low rounded-lg">
+<p class="text-label-sm text-on-surface-variant mb-sm italic">"Helped build a new mobile app feature."</p>
+<div class="flex items-center space-x-sm text-secondary font-bold text-label-sm">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+<span>AI Suggestion:</span>
+</div>
+<p class="text-label-sm text-on-surface mt-xs">"Developed and launched a cross-functional mobile feature, resulting in a 12% increase in monthly active users."</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-xl px-gutter max-w-container-max mx-auto border-t border-outline-variant/20 mt-xl">
+<div class="flex flex-col md:flex-row justify-between items-center space-y-md md:space-y-0">
+<div class="flex items-center space-x-md">
+<span class="text-label-md font-bold text-primary">ResumeAI Pro</span>
+<p class="text-label-sm text-on-surface-variant/70">© 2024 ResumeAI Pro. Recruiter-grade precision for your career.</p>
+</div>
+<div class="flex space-x-lg">
+<a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">API Docs</a>
+<a class="text-label-sm text-on-surface-variant/70 hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</main>
+<!-- Floating AI Assistant -->
+<div class="fixed bottom-lg right-lg z-50">
+<button class="h-16 w-16 bg-primary rounded-full shadow-2xl flex items-center justify-center text-white hover:scale-105 transition-transform active:scale-95 group overflow-hidden" id="ai-assistant-btn">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary to-secondary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-headline-md relative z-10" data-weight="fill">auto_awesome</span>
+<div class="absolute -top-1 -right-1 h-5 w-5 bg-tertiary-container rounded-full border-4 border-background"></div>
+</button>
+<!-- AI Popup simulation -->
+<div class="hidden absolute bottom-20 right-0 w-80 glass-card p-lg rounded-2xl shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300" id="ai-popup">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h6 class="text-label-md font-bold text-on-surface">AI Career Coach</h6>
+<p class="text-label-sm text-on-surface-variant">Active Now</p>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors" id="close-ai">
+<span class="material-symbols-outlined text-sm">close</span>
+</button>
+</div>
+<div class="space-y-md">
+<div class="bg-primary/5 p-md rounded-lg text-label-sm text-on-surface">
+                    Hello! I noticed your skills in "Product Design" are top-tier. Would you like me to tailor your summary for a FAANG-level role?
+                </div>
+<div class="flex flex-col space-y-sm">
+<button class="w-full py-sm text-label-sm bg-primary text-white rounded-lg font-bold">Yes, let's do it</button>
+<button class="w-full py-sm text-label-sm bg-surface-container border border-outline-variant/30 rounded-lg">Show more tips</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Micro-interactions
+        const aiBtn = document.getElementById('ai-assistant-btn');
+        const aiPopup = document.getElementById('ai-popup');
+        const closeAi = document.getElementById('close-ai');
+
+        aiBtn.addEventListener('click', () => {
+            aiPopup.classList.toggle('hidden');
+        });
+
+        closeAi.addEventListener('click', () => {
+            aiPopup.classList.add('hidden');
+        });
+
+        // Initialize Score Ring Animation
+        window.addEventListener('load', () => {
+            const ring = document.querySelector('.score-ring');
+            if (ring) {
+                // Trigger reflow for animation
+                ring.style.strokeDashoffset = '80.4'; 
+            }
+        });
+
+        // Toggle Mobile Menu (Simplified for demo)
+        document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+            alert('Navigation menu would expand here on mobile.');
+        });
+    </script>
+</body></html>
